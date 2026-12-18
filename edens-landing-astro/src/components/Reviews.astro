@@ -1,0 +1,25 @@
+---
+import { reviews } from '../data/site';
+---
+<section class="section reviews">
+  <div class="wrap">
+    <h2 class="display center reviews__title">Client Love</h2>
+    <div class="reviews__track">
+      {reviews.map((r) => (
+        <figure class="review">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <blockquote>{r.text}</blockquote>
+          <figcaption>{r.name}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .reviews__title { font-size: clamp(2rem, 5vw, 3rem); }
+  .reviews__track { display: grid; grid-auto-flow: column; grid-auto-columns: min(85%, 380px); gap: 1.4rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1rem .2rem 1.5rem; }
+  .review { margin: 0; scroll-snap-align: start; background: var(--linen); border-radius: 28px; padding: 2rem; display: flex; flex-direction: column; }
+  .stars { color: var(--terracotta); letter-spacing: .15em; margin-bottom: .8rem; }
+  blockquote { margin: 0 0 1.2rem; flex: 1; }
+  figcaption { font-family: var(--font-display); font-weight: 600; }
+</style>

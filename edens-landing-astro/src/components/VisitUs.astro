@@ -1,0 +1,21 @@
+---
+import { site } from '../data/site';
+interface Props { image?: string }
+const { image } = Astro.props;
+---
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <h2 class="title">Visit us in Mullumbimby!</h2>
+      <p>We’re proud to be part of the Mullumbimby community, serving the greater Byron Shire and Northern Rivers region. No matter if you're a regular customer, a local that has just discovered us or travelling by, we welcome you with warm smiles and amazing fresh produce.</p>
+      <p>Come in and say hello. Everyone is welcome at Eden’s Landing.</p>
+      <a class="btn" href={site.mapsUrl} target="_blank" rel="noopener">Visit us - Directions</a>
+    </div>
+    {image
+      ? <img class="photo photo--tall" src={image} alt="Inside Eden's Landing, Mullumbimby" loading="lazy" />
+      : <iframe class="map" src={site.mapEmbed} title="Map to Eden's Landing" loading="lazy"></iframe>}
+  </div>
+</section>
+<style>
+  .map { width: 100%; aspect-ratio: 4/3; border: 0; border-radius: 28px; }
+</style>

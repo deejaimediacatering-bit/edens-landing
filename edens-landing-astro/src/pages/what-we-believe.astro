@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Pillars from '../components/Pillars.astro';
+import { images } from '../data/site';
+---
+<Base title="What We Believe" description="Grounded in organic values, local support, and small-scale production — the values behind Eden's Landing, Mullumbimby." image={images.heroWide}>
+  <PageHero title="What We Believe" subtitle="Our values & beliefs as a family-run organic grocer" image={images.heroWide} />
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2 class="title">Grounded in Organic Values, Local Support, and Small-Scale Production</h2>
+        <p>At Eden’s Landing, we prioritise organic and regenerative farming. We believe in food that supports the earth — grown with care, intention, and respect for natural cycles. Sourcing locally and seasonally is part of our commitment to a more sustainable future.</p>
+        <p>Our space is built to feel welcoming to everyone. Whether you're a long-time local or just passing through, we aim to offer warmth, respect, and real connection — making Eden’s Landing not just a shop, but a shared space for community.</p>
+        <a class="btn" href="/about">Learn more</a>
+      </div>
+      <img class="photo photo--tall" src={images.jessProduce} alt="Jess displaying local produce" loading="lazy" />
+    </div>
+  </section>
+
+  <Pillars keys={['local', 'seasonal', 'organic', 'community']} />
+
+  <section class="section">
+    <div class="wrap split split--flip">
+      <div>
+        <h2 class="display about__title">About Eden's Landing</h2>
+        <p>We see food as a bridge — a way to explore cultures, share traditions, and discover new flavours. From our house-made dips to pantry goods from near and far, everything we offer is chosen to nourish both body and spirit.</p>
+        <p>Eden’s Landing is more than a grocery store — it’s a small part of a bigger movement toward living with awareness, supporting one another, and caring for the land we all call home.</p>
+        <a class="btn" href="/who-we-are">Learn more</a>
+      </div>
+      <img class="photo photo--tall" src={images.stocking} alt="Stocking the shelves inside the shop" loading="lazy" />
+    </div>
+  </section>
+</Base>
+<style>.about__title { font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--forest); }</style>

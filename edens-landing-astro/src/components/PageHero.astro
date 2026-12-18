@@ -1,0 +1,16 @@
+---
+interface Props { title: string; subtitle?: string; image: string }
+const { title, subtitle, image } = Astro.props;
+---
+<section class="phero" style={`--img:url('${image}')`}>
+  <div class="phero__inner wrap">
+    <h1 class="display">{title}</h1>
+    {subtitle && <p class="eyebrow">{subtitle}</p>}
+  </div>
+</section>
+<style>
+  .phero { position: relative; min-height: clamp(320px, 50vh, 520px); display: grid; align-items: end; background: linear-gradient(to top, rgba(27,18,17,.65), rgba(27,18,17,.05) 70%), var(--img) center/cover; color: var(--cream); }
+  .phero__inner { padding: 3rem 0; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); margin-bottom: .3rem; }
+  .eyebrow { margin: 0; opacity: .95; }
+</style>

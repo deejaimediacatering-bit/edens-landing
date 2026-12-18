@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Signup from '../components/Signup.astro';
+import { site, hours } from '../data/site';
+---
+<Base title="Contact" description="Get in touch with Eden's Landing — organic grocer at 97-99 Stuart St, Mullumbimby. Phone (02) 6684 1007.">
+  <section class="section">
+    <div class="wrap split contact">
+      <div>
+        <h1 class="display contact__title">Get in touch with our team</h1>
+        <h3 class="display">Phone</h3>
+        <p><a href={site.phoneHref}>{site.phone}</a></p>
+        <h3 class="display">Email</h3>
+        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <h3 class="display">Opening hours</h3>
+        <table>
+          {hours.map((h) => <tr><th>{h.day}</th><td>{h.time.replace('—', '–')}</td></tr>)}
+        </table>
+        <h3 class="display">Follow us</h3>
+        <p><a href={site.instagram} target="_blank" rel="noopener">Instagram</a> · <a href={site.facebook} target="_blank" rel="noopener">Facebook</a></p>
+      </div>
+
+      <form class="form card" name="contact" method="POST" action={site.formEndpoint || undefined} data-netlify="true">
+        <input type="hidden" name="form-name" value="contact" />
+        <div class="row">
+          <label>First Name<input name="first_name" autocomplete="given-name" required /></label>
+          <label>Last Name<input name="last_name" autocomplete="family-name" /></label>
+        </div>
+        <div class="row">
+          <label>Phone<input type="tel" name="phone" autocomplete="tel" /></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+        </div>
+        <label>Message<textarea name="message" required></textarea></label>
+        <button class="btn" type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="wrap"><iframe class="map" src={site.mapEmbed} title="Map to Eden's Landing" loading="lazy"></iframe></section>
+
+  <Signup />
+</Base>
+<style>
+  .contact { align-items: start; }
+  .contact__title { font-size: clamp(2rem, 5vw, 2.8rem); }
+  h3 { font-size: 1.1rem; margin: 1.4rem 0 .3rem; color: var(--forest); }
+  table { border-collapse: collapse; }
+  th { text-align: left; font-weight: 400; padding: .2rem 2rem .2rem 0; }
+  .map { width: 100%; aspect-ratio: 16/7; min-height: 300px; border: 0; border-radius: 28px; margin-bottom: clamp(3rem, 7vw, 5rem); }
+</style>

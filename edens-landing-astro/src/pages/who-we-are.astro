@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { images } from '../data/site';
+---
+<Base title="Our Story" description="From Katoush and Baraka Dips to Eden's Landing — the Zikhron family's journey to Mullumbimby." image={images.heroWide}>
+  <PageHero title="Our Story" image={images.heroWide} />
+
+  <section class="section">
+    <div class="narrow story">
+      <h2 class="quote">It’s a bright, breezy morning in Mullumbimby.</h2>
+      <p>The watermelons have just landed, the sweet scent of mango and pineapple drifts through the shop, and the space hums with familiar smiles and friendly faces.</p>
+      <p>We pause for a second — just long enough to take it in.<br />This little shop is full of movement and meaning. But getting here wasn’t quick, and it definitely wasn’t straight.</p>
+    </div>
+  </section>
+
+  <section class="wrap"><img class="photo photo--wide" src={images.ethanJai} alt="Ethan and Jai at Eden's Landing" loading="lazy" /></section>
+
+  <section class="section">
+    <div class="narrow story">
+      <p>Ricky arrived in Australia in 1986, and Amir followed in 1999 after the two had met — drawn by the hope of building a life with more balance, where culture, food, family, and freedom could all coexist.</p>
+      <p>Not long after settling here, we married and became parents — and in many ways, that’s when our real journey began.</p>
+      <p class="pull">Food was always our language.</p>
+      <p>We poured that into every project we took on — from running Katoush, our first restaurant, to years of festival catering, and eventually Baraka Dips, where we spent a decade making dips that celebrated our roots.</p>
+    </div>
+  </section>
+
+  <section class="section bg-green">
+    <div class="wrap card split">
+      <img class="photo photo--tall" src={images.insideShop} alt="Local bananas on display inside the shop" loading="lazy" />
+      <div>
+        <h2 class="title">A new light for the Eden's Landing family.</h2>
+        <p>For over 20 years we worked, fed people, moved from place to place, raised kids, and carried this quiet desire for something more grounded — something that connected us not just to people, but to place.</p>
+        <p>In 2017, we walked into Eden’s Landing and something shifted.<br />It felt familiar, but full of new possibility. A place to grow food, share recipes, offer nourishment, and build a rhythm that was finally ours.</p>
+        <p>And in 2022, we extended that connection by buying our own patch of land — learning what it really means to regenerate soil, grow organically, and deepen our relationship with food from the ground up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="narrow story center">
+      <p class="pull">Eden’s Landing brought it all together.</p>
+      <p>It gave us a way to live our values — to share food with meaning, offer warmth with integrity, and contribute something lasting to the Mullumbimby community we love.</p>
+      <p class="quote">This isn’t just our business.<br />It’s our second home, and we’re so glad you’ve found your way here.</p>
+    </div>
+    <div class="wrap" style="margin-top:3rem"><img class="photo photo--wide" src={images.amirDisplay} alt="Amir displaying fruit at Eden's Landing" loading="lazy" /></div>
+  </section>
+</Base>
+<style>
+  .story .quote { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+  .pull { font-family: var(--font-display); font-size: 1.4rem; color: var(--forest); margin-top: 1.6em; }
+</style>

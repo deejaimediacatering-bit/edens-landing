@@ -1,0 +1,23 @@
+---
+import { pillars } from '../data/site';
+interface Props { keys?: (keyof typeof pillars)[] }
+const { keys = ['seasonal', 'organic', 'local'] } = Astro.props;
+---
+<section class="pillars bg-sage">
+  <div class="wrap pillars__grid" style={`--cols:${keys.length}`}>
+    {keys.map((k) => (
+      <article class="pillar">
+        <h3 class="display">{pillars[k].title}</h3>
+        <p>{pillars[k].text}</p>
+      </article>
+    ))}
+  </div>
+</section>
+<style>
+  .pillars { padding: clamp(3rem, 7vw, 5rem) 0; }
+  .pillars__grid { display: grid; gap: 1.5rem; }
+  @media (min-width: 860px) { .pillars__grid { grid-template-columns: repeat(min(var(--cols), 4), 1fr); } }
+  .pillar { background: var(--cream); border-radius: 28px; padding: 2.2rem 1.8rem; text-align: center; }
+  .pillar h3 { font-size: 1.7rem; color: var(--forest); }
+  .pillar p { margin: 0; }
+</style>

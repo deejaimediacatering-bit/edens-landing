@@ -1,0 +1,23 @@
+---
+import { site } from '../data/site';
+---
+<section class="section bg-green signup" id="join">
+  <div class="narrow card center">
+    <h2 class="display signup__title">Join Our Community!</h2>
+    <p class="eyebrow">Did we say you get 6% off every shop?</p>
+    <p>Sign up below to receive exclusive recipes, educational information, communal events and special discounts!</p>
+    <form class="form" name="community-signup" method="POST" action={site.formEndpoint || undefined} data-netlify="true">
+      <input type="hidden" name="form-name" value="community-signup" />
+      <label>Name<input name="name" autocomplete="name" required /></label>
+      <div class="row">
+        <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+        <label>Phone<input type="tel" name="phone" autocomplete="tel" /></label>
+      </div>
+      <button class="btn" type="submit">Get 6% off</button>
+    </form>
+  </div>
+</section>
+<style>
+  .signup__title { font-size: clamp(2rem, 5vw, 2.8rem); }
+  .signup .btn { justify-self: center; margin-top: .5rem; }
+</style>

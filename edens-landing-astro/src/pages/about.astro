@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import VisitUs from '../components/VisitUs.astro';
+import { images, team } from '../data/site';
+---
+<Base title="About Us" description="A family-run organic grocer in the heart of Mullumbimby — bringing sustainability, community and delicious food to the Byron Shire since 1991." image={images.heroWide}>
+  <PageHero title="Our Roots in Mullumbimby" subtitle="Growing since 1991" image={images.heroWide} />
+
+  <section class="section">
+    <div class="narrow center">
+      <p class="lede">Eden’s Landing has been part of Mullumbimby’s story for over 30 years. A local organic grocer supporting seasonal produce, spray-free farming, and conscious shopping in the Northern Rivers.</p>
+      <p>In 2017, a new chapter began as Amir and Ricky, alongside their youthful family, took the reins, blending culture, community, and sustainability into the heart of the store.</p>
+      <a class="btn" href="/who-we-are">Read Our Full Story</a>
+    </div>
+  </section>
+
+  <section class="section bg-green">
+    <div class="narrow card">
+      <h2 class="title">A Family-Run Organic Grocer in the Heart of Mullumbimby</h2>
+      <p class="eyebrow">Bringing sustainability, community, and delicious food to the Byron Shire, since 1991.</p>
+      <p>Amir and Ricky-Bell Zikhron, alongside their growing family, took a leap of faith, stepping into the world of small business to breathe new life into Eden’s Landing, trying to create the most inviting and best organic grocer in the Northern Rivers.</p>
+      <p>Their vision was clear:<br />To create a vibrant, welcoming space where culture, good food, and community could meet.</p>
+      <p>With Amir’s North African roots and Ricky-Bell’s Eastern European heritage, the family brought something unique to Mullumbimby’s grocery scene: a deep love for hospitality, traditional foods, and the joy of sharing. They set out to build a healthy grocer that felt like home, offering some of the best produce in the Byron Shire, along with handcrafted dips, a delicious range of traditional European cheeses, seasonal fruit and veg, and pantry goods made with care.</p>
+      <p>We envisioned a shop that felt like home. Abundant with local and organic fruit and vegetables, handcrafted pantry goods, and a deli full of their family’s own recipes, like their famous dips, lovingly made each week.</p>
+      <p><em>But the path wasn’t always easy...</em></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap"><img class="photo photo--wide" src={images.amirFruit} alt="Amir in the shop at Eden's Landing" loading="lazy" /></div>
+    <div class="narrow journey">
+      <h2 class="title">The journey that shaped Eden's Landing</h2>
+      <p>Stepping into this new world, we quickly realised that passion alone wasn’t enough.</p>
+      <p>We loved food. We loved people. But our family-owned organic grocer in Mullumbimby came with challenges.</p>
+      <p>We had to dive deep into sustainable practices, learn the rhythms of seasonal produce, and understand what it really means to support local, from ethical supply chains to regenerative relationships with growers in Byron Bay and beyond. Most of all, we had to find a way to weave our culture, our values, and our sense of home into a space that served our community.</p>
+      <p>But we kept showing up.</p>
+      <p>Through the endless long days, we poured ourselves into the store. Slowly, Eden’s Landing began to reflect us. Eden's Landing became our second home, starting to transform into the incredible healthy grocer in Mullumbimby that we dreamed of - and everyone started to feel that warmth.</p>
+    </div>
+  </section>
+
+  <section class="wrap stand bg-linen">
+    <h2 class="center stand__title">What we stand for.</h2>
+    <p class="center lede">At Eden’s Landing, we’re more than just a shop.<br />We’re a family-run space rooted in purpose, where you can find real food, real people, and real connection.</p>
+    <p>We believe in:</p>
+    <ul>
+      <li>Real food grown through sustainable and organic farming practices</li>
+      <li>A warm, community-focused shopping experience in the Northern Rivers</li>
+      <li>Local, spray-free produce sourced from regenerative farms near Byron Bay</li>
+      <li>Friendly faces and honest service from a values-driven family business</li>
+      <li>Healthy groceries and handmade goods that support conscious living</li>
+    </ul>
+    <p class="quote">“We believe that real food, grown locally and shared with love, has the power to nourish people, communities, and the planet.”</p>
+    <p><em>— Amir & Ricky-Bell, owners.</em></p>
+    <a class="btn stand__btn" href="/what-we-believe">What We're about — learn more</a>
+  </section>
+
+  <VisitUs image={images.lielFlowers} />
+
+  <section class="section bg-linen">
+    <div class="wrap">
+      <h2 class="display center team__title">Meet the Team</h2>
+      <div class="team">
+        {team.map((m) => (
+          <article class="member">
+            {m.photo ? <img src={m.photo} alt={m.name} loading="lazy" /> : <div class="member__ph" aria-hidden="true">{m.nickname}</div>}
+            <h3 class="display">{m.name}, <span>{m.role}</span></h3>
+            <dl>
+              <dt>Nickname:</dt><dd>{m.nickname}</dd>
+              <dt>Fav work snack:</dt><dd>{m.snack}</dd>
+              <dt>Hobbies:</dt><dd>{m.hobbies}</dd>
+              <dt>{m.loveLabel ?? "I love Eden's Landing because..."}</dt><dd>{m.love}</dd>
+            </dl>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <VisitUs />
+</Base>
+
+<style>
+  .journey { margin-top: 3rem; }
+  .stand { padding: clamp(2rem, 5vw, 3.5rem); border-radius: 4px; }
+  .stand__title { font-family: var(--font-body); font-weight: 400; font-size: clamp(2rem, 4vw, 2.6rem); }
+  .stand ul { padding-left: 1.4rem; margin: 0 0 2rem; }
+  .stand__btn { display: block; text-align: center; margin-top: 2rem; }
+  .team__title { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 2.5rem; }
+  .team { display: grid; gap: 3rem 2rem; }
+  @media (min-width: 760px) { .team { grid-template-columns: repeat(2, 1fr); } }
+  .member { text-align: center; }
+  .member img, .member__ph { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 24px; margin-bottom: 1.2rem; }
+  .member__ph { display: grid; place-items: center; background: var(--sage); font-family: var(--font-display); font-size: 2.4rem; color: var(--cream); }
+  .member h3 { font-size: 1.15rem; }
+  .member h3 span { font-weight: 400; }
+  dl { margin: 0; }
+  dt { display: inline; font-family: var(--font-display); font-weight: 700; font-size: .95rem; }
+  dd { display: inline; margin: 0 0 0 .3rem; }
+  dd::after { content: ''; display: block; margin-bottom: .35rem; }
+</style>

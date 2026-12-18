@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Pillars from '../components/Pillars.astro';
+import Reviews from '../components/Reviews.astro';
+import Signup from '../components/Signup.astro';
+import { images } from '../data/site';
+---
+<Base image={images.heroFamily}>
+  <section class="hero">
+    <img class="hero__img" src={images.heroFamily} alt="The Zikhron family in front of the organic produce wall at Eden's Landing" fetchpriority="high" />
+  </section>
+
+  <section class="bg-sage strap">
+    <div class="wrap center">
+      <h1 class="display strap__title">
+        Serving the highest quality Organic Groceries<br />
+        & local produce in Byron Bay<br />
+        - since 1991 -
+      </h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <img class="photo photo--tall" src={images.homeIntro} alt="Fresh seasonal produce at Eden's Landing" loading="lazy" />
+      <div>
+        <p class="eyebrow">Healthy green-grocer in Mullumbimby — fresh produce, local goods & heartfelt service.</p>
+        <h2 class="title">More than just a fruit and veg shop...</h2>
+        <p class="lede">Eden’s Landing is a hub in the Northern Rivers for organic produce, sustainable shopping, and friendly service.</p>
+        <p>Since 1991, we've served Mullumbimby with high quality organic produce, deli delights, and genuine, amazing service.</p>
+        <p>We’re Eden's Landing – a small, passionate whole-foods and organic produce store tucked away in Byron Bay Shire, nestled in the heart of Mullumbimby.</p>
+        <p>If you’re someone who loves nourishing your body with local, seasonal fruit and vegetables, values organic living, or just enjoys browsing a vibrant alternative health grocer, you’re in the right place!</p>
+        <a class="btn" href="/contact">Learn more</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-green">
+    <div class="wrap card split split--flip">
+      <img class="photo photo--tall" src={images.homeFamily} alt="The family behind Eden's Landing" loading="lazy" />
+      <div>
+        <p class="quote">"The biggest, little fruit shop in Mullumbimby"</p>
+        <h2 class="title">Meet the Family Behind Eden’s Landing</h2>
+        <p>Ricky and Amir Zikhron proudly took the reins of Eden’s Landing in 2017, and together with their three kids, Ethan, Jai and Liel, they’ve poured their passion into creating a vibrant grocery shop that focuses on providing top-tier local, organic and fairly priced produce and grocery items in the Byron Bay region.</p>
+        <p>Alongside their ever-smiling, always-growing team, they’ve helped shape Eden's Landing into more than just a grocer – it’s now a feel-good hub for organic living, healthy alternatives, and meaningful community connections.</p>
+        <p>Working hand-in-hand with small-scale farmers, ethical producers and local makers, the Eden’s Landing family is on a mission to nourish the Northern Rivers with food that supports the body and supports the planet.</p>
+        <a class="btn" href="/about">Learn more</a>
+      </div>
+    </div>
+  </section>
+
+  <Pillars />
+
+  <section class="duo wrap">
+    <img class="photo" src={images.bananas} alt="Restocking local organic bananas" loading="lazy" />
+    <img class="photo" src={images.amirFruit} alt="Amir displaying a box of local bananas" loading="lazy" />
+  </section>
+
+  <Reviews />
+  <Signup />
+</Base>
+
+<style>
+  .hero__img { width: 100%; height: clamp(320px, 70vh, 760px); object-fit: cover; object-position: center 30%; }
+  .strap { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+  .strap__title { font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.3; margin: 0; }
+  .duo { display: grid; gap: 1.5rem; padding-top: clamp(3rem, 7vw, 5rem); }
+  .duo .photo { aspect-ratio: 4/3; }
+  @media (min-width: 760px) { .duo { grid-template-columns: 1fr 1fr; } }
+</style>
